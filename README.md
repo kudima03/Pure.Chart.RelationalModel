@@ -17,14 +17,16 @@ Concrete relational model records for the **Pure** ecosystem — immutable imple
 |------|-----------|------------|
 | `ChartRelationalModel` | `IChartRelationalModel` | `Id`, `Title`, `Description`, `TypeId`, `XAxisId`, `YAxisId` |
 | `ChartTypeRelationalModel` | `IChartTypeRelationalModel` | `Id`, `Name` |
-| `ChartSeriesRelationalModel` | `IChartSeriesRelationalModel` | `Id`, `ChartId`, `Legend`, `XAxisSource`, `YAxisSource`, `LineType` |
+| `ChartSeriesRelationalModel` | `IChartSeriesRelationalModel` | `Id`, `ChartId`, `Legend`, `XAxisSource`, `YAxisSource`, `LineType`, `Color` |
 | `AxisRelationalModel` | `IAxisRelationalModel` | `Id`, `Legend` |
+
+`ChartSeriesRelationalModel.Color` holds the series color as a hex string in `#RRGGBB` form (e.g. `#1F77B4`). Like `LineType`, the value is stored as-is; no format validation is performed.
 
 All properties are constructor-assigned and exposed as read-only `get`-only members. No setters, no mutation.
 
 ## Dependencies
 
-- [`Pure.Chart.RelationalModel.Abstractions` 0.1.0-preview.7.0.0](https://github.com/kudima03/Pure.Chart.RelationalModel.Abstractions/tree/0.1.0-preview.7.0.0) — interface contracts for chart, chart type, series, and axis relational models
+- [`Pure.Chart.RelationalModel.Abstractions` 0.1.0-preview.8.0.0](https://github.com/kudima03/Pure.Chart.RelationalModel.Abstractions/tree/0.1.0-preview.8.0.0) — interface contracts for chart, chart type, series, and axis relational models
 
 ## Target Frameworks
 
@@ -54,7 +56,8 @@ var series = new ChartSeriesRelationalModel(
     legend,
     xAxisSource,
     yAxisSource,
-    lineType
+    lineType,
+    color // IString holding a hex color, e.g. "#1F77B4"
 );
 var axis = new AxisRelationalModel(id, legend);
 ```

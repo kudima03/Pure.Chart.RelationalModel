@@ -18,6 +18,7 @@ public sealed record ChartSeriesRelationalModelTests
             new RandomString(),
             new RandomString(),
             new RandomString(),
+            new RandomString(),
             new RandomString()
         );
 
@@ -31,6 +32,7 @@ public sealed record ChartSeriesRelationalModelTests
         IChartSeriesRelationalModel type = new ChartSeriesRelationalModel(
             new Guid(),
             guid,
+            new RandomString(),
             new RandomString(),
             new RandomString(),
             new RandomString(),
@@ -50,6 +52,7 @@ public sealed record ChartSeriesRelationalModelTests
             legend,
             new RandomString(),
             new RandomString(),
+            new RandomString(),
             new RandomString()
         );
 
@@ -65,6 +68,7 @@ public sealed record ChartSeriesRelationalModelTests
             new Guid(),
             new RandomString(),
             source,
+            new RandomString(),
             new RandomString(),
             new RandomString()
         );
@@ -82,6 +86,7 @@ public sealed record ChartSeriesRelationalModelTests
             new RandomString(),
             new RandomString(),
             source,
+            new RandomString(),
             new RandomString()
         );
 
@@ -98,9 +103,27 @@ public sealed record ChartSeriesRelationalModelTests
             new RandomString(),
             new RandomString(),
             new RandomString(),
-            lineType
+            lineType,
+            new RandomString()
         );
 
         Assert.Equal(lineType.TextValue, type.LineType.TextValue);
+    }
+
+    [Fact]
+    public void InitializeColorCorrectly()
+    {
+        IString color = new RandomString();
+        IChartSeriesRelationalModel type = new ChartSeriesRelationalModel(
+            new Guid(),
+            new Guid(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString(),
+            color
+        );
+
+        Assert.Equal(color.TextValue, type.Color.TextValue);
     }
 }
