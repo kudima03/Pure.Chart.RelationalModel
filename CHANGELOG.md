@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.5.0.0] — 2026-12-17
+
+### Changed
+- **`ChartSeriesRelationalModel`** now exposes a `Color` property holding
+  the series color as a hex string (`#RRGGBB`). The constructor takes an
+  additional `IString color` parameter after `lineType`. Requires
+  `Pure.Chart.RelationalModel.Abstractions` 0.1.0-preview.8.0.0.
+
+---
+
 ## [0.1.0-preview.4.1.0] — 2026-11-11
 
 ### Added
